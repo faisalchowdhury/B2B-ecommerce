@@ -1,6 +1,6 @@
-# Deal Craft
+# Leomin
 
-Deal Craft is a **B2B platform** designed to streamline wholesale business transactions with a **secure, responsive, and modern web experience**.
+Leomin is a **B2B platform** designed to streamline wholesale business transactions with a **secure, responsive, and modern web experience**.
 
 ---
 
@@ -51,7 +51,7 @@ Deal Craft is a **B2B platform** designed to streamline wholesale business trans
 
 ```bash
 git clone https://github.com/faisalchowdhury/B2B-ecommerce.git
-cd deal-craft
+cd leomin
 npm install
 Live URL - https://b2b-wholesale-4c968.web.app/
 ```

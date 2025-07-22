@@ -19,16 +19,16 @@ const About = () => {
           />
           <h1 className="text-3xl">Your Trusted Partner in B2B Wholesale</h1>
           <p className="">
-            At Deal Craft, we believe that great businesses deserve seamless
-            access to high-quality products at competitive prices. As a
-            dedicated B2B wholesale platform, our mission is to simplify bulk
-            purchasing for retailers, small businesses, and corporate buyers
-            across various industries. Whether you are sourcing inventory for
-            your store or looking to expand your product offerings, Deal Craft
-            connects you directly with reliable manufacturers and suppliers,
-            ensuring consistent quality and timely delivery.
+            At Leomin, we believe that great businesses deserve seamless access
+            to high-quality products at competitive prices. As a dedicated B2B
+            wholesale platform, our mission is to simplify bulk purchasing for
+            retailers, small businesses, and corporate buyers across various
+            industries. Whether you are sourcing inventory for your store or
+            looking to expand your product offerings, Leomin connects you
+            directly with reliable manufacturers and suppliers, ensuring
+            consistent quality and timely delivery.
           </p>
-          <h1 className="text-2xl ">Why Choose Deal Craft?</h1>
+          <h1 className="text-2xl ">Why Choose Leomin?</h1>
           <p className="">
             ✅ Curated Products: We partner with trusted manufacturers to offer
             a wide range of quality products across categories, including
@@ -44,7 +44,7 @@ const About = () => {
           </p>
           <h1 className="text-2xl">Our Mission</h1>
           <p>
-            Deal Craft is built on the belief that wholesale buying should be
+            Leomin is built on the belief that wholesale buying should be
             efficient, transparent, and growth-focused for every business. We
             are committed to empowering retailers and businesses by simplifying
             product sourcing and providing access to quality goods without

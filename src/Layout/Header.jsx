@@ -1,7 +1,7 @@
-import React, { useContext } from "react";
-
+import React, { useContext, useState, useEffect } from "react";
 import { Link, NavLink } from "react-router";
 import { AuthContext } from "../Context/AuthContext";
+import { ThemeContext } from "../Context/ThemeContext";
 import { Tooltip } from "react-tooltip";
 import { Toaster } from "react-hot-toast";
 import { MdDarkMode, MdOutlineShoppingBag } from "react-icons/md";
@@ -13,161 +13,242 @@ import {
   FaPhone,
   FaYoutube,
 } from "react-icons/fa";
-import { ThemeContext } from "../Context/ThemeContext";
 import Logo from "../Components/Logo";
 
 const Header = () => {
   const { user, logoutUser } = useContext(AuthContext);
   const { darkMode, setDarkMode } = useContext(ThemeContext);
-  const menu = (
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleDrawer = () => setIsOpen(!isOpen);
+
+  // Prevent body scroll when drawer is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  const MenuLinks = (
     <>
-      <NavLink className={"hover:text-primary"} to={"/"}>
+      <NavLink
+        to="/"
+        onClick={() => setIsOpen(false)}
+        className="hover:text-primary">
         Home
       </NavLink>
-      <NavLink className={"hover:text-primary"} to={"/categories"}>
-        Categories{" "}
+      <NavLink
+        to="/categories"
+        onClick={() => setIsOpen(false)}
+        className="hover:text-primary">
+        Categories
       </NavLink>
-      <NavLink className={"hover:text-primary"} to={"/products"}>
+      <NavLink
+        to="/products"
+        onClick={() => setIsOpen(false)}
+        className="hover:text-primary">
         All Products
       </NavLink>
-
       {user && (
         <>
-          <NavLink className={"hover:text-primary"} to={"/add-product"}>
+          <NavLink
+            to="/add-product"
+            onClick={() => setIsOpen(false)}
+            className="hover:text-primary">
             Add Product
           </NavLink>
-          <NavLink className={"hover:text-primary"} to={"/my-products"}>
+          <NavLink
+            to="/my-products"
+            onClick={() => setIsOpen(false)}
+            className="hover:text-primary">
             My Products
           </NavLink>
-          <NavLink className={"hover:text-primary"} to={"/cart"}>
+          <NavLink
+            to="/cart"
+            onClick={() => setIsOpen(false)}
+            className="hover:text-primary">
             Cart
           </NavLink>
-          <NavLink className={"hover:text-primary"} to={"/my-orders"}>
+          <NavLink
+            to="/my-orders"
+            onClick={() => setIsOpen(false)}
+            className="hover:text-primary">
             Orders
           </NavLink>
         </>
       )}
-
-      <NavLink className={"hover:text-primary"} to={"/about"}>
-        Who we are ?
+      <NavLink
+        to="/about"
+        onClick={() => setIsOpen(false)}
+        className="hover:text-primary">
+        Who we are?
       </NavLink>
     </>
   );
+
   return (
     <>
       <Toaster />
+      {/* Top Contact Bar */}
       <div
-        className={` px-5 ${
-          darkMode === true ? "bg-gray-900 text-white" : "bg-black text-white "
-        } `}>
-        <div className="flex justify-between max-w-7xl mx-auto py-3 ">
-          <div className="flex gap-3">
-            <span className="flex items-center gap-2  text-sm">
-              <FaEnvelope></FaEnvelope> info@dealcraft.com
+        className={`${
+          darkMode ? "bg-gray-900" : "bg-black"
+        } text-white text-sm`}>
+        <div className="max-w-[1400px] mx-auto flex justify-between items-center px-4 py-2">
+          <div className="flex gap-4 flex-wrap">
+            <span className="flex items-center gap-1 text-[12px] sm:text-sm">
+              <FaEnvelope /> info@leomin.com
             </span>
-            <span className="flex items-center gap-2  text-sm">
-              <FaPhone></FaPhone> +01010152112
+            <span className="flex items-center gap-1 text-[12px] sm:text-sm">
+              <FaPhone /> +01010152112
             </span>
           </div>
-          <div className="flex gap-3">
-            <a
-              href="https://www.facebook.com/faisal.ahmed.chowdhury.336926/"
-              target="_blank">
-              <FaFacebook size={20} color=""></FaFacebook>
+          <div className="flex gap-3 text-[12px] sm:text-sm">
+            <a href="https://facebook.com" target="_blank" rel="noreferrer">
+              <FaFacebook />
             </a>
-            <a href="https://instagram.com" target="_blank">
-              <FaInstagram size={20} color=""></FaInstagram>
+            <a href="https://instagram.com" target="_blank" rel="noreferrer">
+              <FaInstagram />
             </a>
-            <a href="https://youtube.com" target="_blank">
-              <FaYoutube size={20} color=""></FaYoutube>
+            <a href="https://youtube.com" target="_blank" rel="noreferrer">
+              <FaYoutube />
             </a>
           </div>
         </div>
       </div>
-      <div
+
+      {/* Main Header */}
+      <header
         className={`${
-          darkMode === true ? "bg-slate-700" : "bg-slate-100"
-        }  py-3 sticky top-0 z-10`}>
-        <div className=" flex flex-col sm:flex-row justify-between gap-5 bg-base-100 max-w-7xl mx-auto px-5 lg:px-0">
-          <div className="flex justify-between sm:justify-start  items-center">
-            <div className="dropdown">
-              <div
-                tabIndex={0}
-                role="button"
-                className="btn btn-ghost lg:hidden">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor">
-                  {" "}
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M4 6h16M4 12h8m-8 6h16"
-                  />{" "}
-                </svg>
+          darkMode ? "bg-gray-800 text-white" : "bg-white text-black"
+        } shadow sticky top-0 z-50`}>
+        <div className="max-w-[1400px] mx-auto flex justify-between items-center px-4 py-3">
+          {/* Logo */}
+          <Link to="/">
+            <Logo />
+          </Link>
+
+          {/* Desktop Menu */}
+          <nav className="hidden lg:flex items-center gap-6 font-medium">
+            {MenuLinks}
+          </nav>
+
+          {/* Right Controls */}
+          <div className="flex items-center gap-3">
+            <Link
+              to="/cart"
+              className="btn btn-ghost btn-circle hidden sm:block">
+              <MdOutlineShoppingBag size={22} />
+            </Link>
+            {user ? (
+              <div className="flex items-center gap-2">
+                <img
+                  src={user.photoURL}
+                  alt="User"
+                  className="w-8 h-8 rounded-full cursor-pointer tooltip-anchor"
+                />
+                <Tooltip anchorSelect=".tooltip-anchor">
+                  {user.displayName}
+                </Tooltip>
+                <button
+                  onClick={logoutUser}
+                  className="btn btn-sm md:btn-md btn-primary border-1 border-primary text-white rounded-full">
+                  Logout
+                </button>
               </div>
-              <ul
-                tabIndex={0}
-                className=" menu menu-sm dropdown-content rounded-box z-10 bg-gray-200 text-black mt-3 w-52 p-2 shadow ">
-                {menu}
-              </ul>
-            </div>
-            <Link to={"/"}>
-              <Logo></Logo>
-            </Link>
-          </div>
-
-          <div className=" text-lg space-x-3 flex  justify-between sm:justify-start items-center">
-            <div className=" hidden lg:flex">
-              <ul className="menu menu-horizontal px-1 space-x-3 text-md font-medium ">
-                {menu}
-              </ul>
-            </div>
-
-            <Link className="btn btn-ghost" to={"/cart"}>
-              <MdOutlineShoppingBag size={26} />
-            </Link>
-            {!user ? (
-              <>
+            ) : (
+              <div className="hidden lg:flex items-center gap-2">
                 <Link
-                  className="btn bg-gray-950 border-none text-white px-10 rounded-full hover:bg-black text-lg shadow"
-                  to={"/login"}>
+                  to="/login"
+                  className="btn btn-sm md:btn-md btn-primary border-1 border-primary text-white rounded-full">
                   Login
                 </Link>
                 <Link
-                  className="btn bg-primary border-none text-white px-10 rounded-full hover:bg-black text-lg shadow"
-                  to={"/register"}>
+                  to="/register"
+                  className="btn btn-sm md:btn-md btn-secondary border-1 rounded-full">
+                  Register
+                </Link>
+              </div>
+            )}
+            <button
+              onClick={() => setDarkMode(!darkMode)}
+              className="btn btn-ghost btn-circle">
+              {darkMode ? <CiLight size={22} /> : <MdDarkMode size={22} />}
+            </button>
+            {/* Hamburger */}
+            <button
+              onClick={toggleDrawer}
+              className="btn btn-ghost btn-circle lg:hidden">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Drawer */}
+        <div
+          className={`fixed inset-0 z-40 lg:hidden transition-transform duration-300 ${
+            isOpen ? "translate-x-0" : "translate-x-full"
+          }`}>
+          {/* Backdrop */}
+          <div onClick={toggleDrawer} className={`absolute inset-0 `}></div>
+
+          {/* Drawer Content */}
+          <div
+            className={`absolute right-0 top-0 h-full w-64 p-6 flex flex-col gap-4 ${
+              darkMode ? "bg-gray-900 text-white" : "bg-white text-black"
+            } shadow-lg`}>
+            {/* Close button */}
+            <button
+              onClick={toggleDrawer}
+              className="self-end btn btn-ghost btn-sm">
+              ✕
+            </button>
+            <div className="flex flex-col gap-4 font-medium">{MenuLinks}</div>
+            {!user ? (
+              <>
+                <Link
+                  to="/login"
+                  onClick={toggleDrawer}
+                  className="btn btn-primary border-none text-white">
+                  Login
+                </Link>
+                <Link
+                  to="/register"
+                  onClick={toggleDrawer}
+                  className="btn btn-secondary border-none">
                   Register
                 </Link>
               </>
             ) : (
-              <>
-                <div className="flex gap-3 items-center">
-                  <img
-                    className="w-[30px] h-[30px] rounded-full my-tooltip-element"
-                    src={user.photoURL}
-                  />
-                  <Tooltip anchorSelect=".my-tooltip-element" place="top">
-                    {user.displayName}
-                  </Tooltip>
-                  <button
-                    className="btn bg-gray-950 border-none text-white px-10 rounded-full hover:bg-black text-lg shadow"
-                    onClick={logoutUser}>
-                    Logout
-                  </button>
-                </div>
-              </>
+              <button
+                onClick={() => {
+                  logoutUser();
+                  toggleDrawer();
+                }}
+                className="btn btn-primary border-node text-white">
+                Logout
+              </button>
             )}
-            <button onClick={() => setDarkMode(!darkMode)}>
-              {darkMode ? <CiLight size={26} /> : <MdDarkMode size={26} />}
-            </button>
           </div>
         </div>
-      </div>
+      </header>
     </>
   );
 };

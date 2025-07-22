@@ -1,10 +1,12 @@
-import React from "react";
+import React, { useContext } from "react";
 import logo from "../assets/logo.png";
+import logoDark from "../assets/logo-dark.png";
+import { ThemeContext } from "../Context/ThemeContext";
 const Logo = () => {
+  const { darkMode } = useContext(ThemeContext);
   return (
     <div className="flex items-baseline gap-1">
-      <img src={logo} className="w-[30px]" alt="" />
-      <h2 className="text-2xl font-medium  ">Deal Craft</h2>
+      <img src={!darkMode ? logo : logoDark} className="w-[150px]" alt="" />
     </div>
   );
 };

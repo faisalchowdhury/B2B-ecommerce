@@ -53,7 +53,7 @@ const Footer = () => {
             ? "bg-gray-950 text-white"
             : "bg-gray-100 text-gray-800 "
         } `}>
-        <div className="max-w-7xl flex gap-10  justify-between py-20 mx-auto space-y-8 lg:flex-row lg:space-y-0 px-5 lg:px-0">
+        <div className="max-w-[1400px] mx-auto  px-5  flex gap-10  justify-between py-20  space-y-8 lg:flex-row lg:space-y-0  2xl:px-0">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 text-sm gap-x-3 gap-y-8  sm:grid-cols-4">
             <div>
               <Link to="/" className="">
@@ -61,7 +61,7 @@ const Footer = () => {
               </Link>
               <br></br>
               <p className="w-3/4">
-                Deal Craft is your trusted multivendor marketplace, connecting
+                Leomin is your trusted multivendor marketplace, connecting
                 buyers with reliable sellers across a wide range of categories.
                 We ensure a secure, seamless shopping experience with fast
                 delivery, verified products, and dedicated support.
@@ -125,7 +125,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="py-6 text-sm text-center dark:text-gray-600">
-          © 2025 Deal Craft. All rights reserved.
+          © 2025 Leomin. All rights reserved.
         </div>
       </footer>
     </div>
